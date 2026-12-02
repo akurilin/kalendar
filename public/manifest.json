@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Kalendar — Gmail Week Picker",
+  "version": "0.1.0",
+  "description": "Side-by-side week calendar overlay for Gmail. Click slots on your real calendar to insert cleanly formatted, timezone-aware availability.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxbfqtJahR681DHEgKHaflS9VNu5ZEhI2fFYjOtExCdlQJAjdfYmawS3bGuNOUqTzvYDSx6kWGDuR/xUxES2fdBWnZbI1jW7P8gKvDcfMI/J0ejP1Um5CHsT2Sd+PcC/fHif5YUEYUSC2bpjz4uXi1koHMDEUkwfiRnj0c3QTS6JCHsS6CjADAX5YufbdhqFJfEyw/qsaSAtAdewXVS0NY7XccrINyzgg6ClTTF/+YRZBR2I5CRPyRk21kaAqeEWPwUtVH2VyClX70Ru5aTGfb1bF9/CNr6hyV5v1L+4ICDZ3+9FglypxmPu90k+E5K8/Iv9BEgEg9xQbcpY7yR9D3QIDAQAB",
+  "permissions": ["identity", "storage", "activeTab", "scripting"],
+  "host_permissions": ["https://www.googleapis.com/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Toggle Kalendar (Cmd+Shift+K)",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "toggle-kalendar": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K",
+        "mac": "Command+Shift+K"
+      },
+      "description": "Toggle the Kalendar side-by-side week overlay"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
